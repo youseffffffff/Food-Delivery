@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:fooddelivery/Pages/Item_Details.dart';
 import '../Models/product_item.dart';
 import '../Widgets/Grid_View_Item.dart';
 
@@ -13,7 +14,6 @@ class ItemsPage extends StatefulWidget {
 class _ItemsPageState extends State<ItemsPage> {
   @override
   Widget build(BuildContext context) {
-
     final Size size = MediaQuery.of(context).size;
 
     return Container(
@@ -36,20 +36,35 @@ class _ItemsPageState extends State<ItemsPage> {
             SizedBox(height: size.width * 0.01),
 
             GridView.builder(
-
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
 
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-
                 crossAxisCount: 2,
-                crossAxisSpacing: size.width * 0.001,
-                mainAxisSpacing: size.height * 0.001,
               ),
 
               itemCount: Items.length,
-              itemBuilder: (context, index) =>
-                  gridViewItem(index: index),
+              itemBuilder: (context, index) => InkWell(
+                
+                borderRadius: BorderRadius.circular(16),               
+
+                onTap: () {
+                  setState(() {
+                    Navigator.of(context)
+                        .push(
+                          MaterialPageRoute(
+                            builder: (context) => ItemDetails(ItemIndex: index),
+                          ),
+                        )
+                        .then((value) {
+                          setState(() {});
+                        });
+                  });
+                },
+                child: gridViewItem(index: index),
+
+
+              ),
             ),
           ],
         ),

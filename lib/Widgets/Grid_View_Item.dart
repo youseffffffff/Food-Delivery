@@ -14,63 +14,71 @@ class gridViewItem extends StatefulWidget {
 class _gridViewItemState extends State<gridViewItem> {
   @override
   Widget build(BuildContext context) {
-
     final item = Items[widget.index];
-    final size = MediaQuery.of(context).size;
-    final Constrains  = MediaQuery.of(context);
+    //final size = MediaQuery.of(context).size;
+    final Constrains = MediaQuery.of(context);
 
+    return LayoutBuilder(
+      builder: (context, Constrains) => Container(
+        child: Padding(
+          padding: EdgeInsets.all(10.0),
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+            ),
 
-    return Container(
-      height: size.height * 0.4,
+            child: Column(
+              children: [
+                Stack(
+                  alignment: Alignment.topCenter,
+                  children: [
+                    Container(
+                      decoration: BoxDecoration(
+                        color: Colors.white,
 
-      child: Padding(
-        padding: EdgeInsets.all(10.0),
-        child: Container(
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
-          ),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
 
-          child: Column(
-            children: [
-              Stack(
-                alignment: Alignment.topCenter,
-                children: [
-                  Image.asset(item.url, height: size.height * 0.14),
-
-                  Align(
-                    alignment: Alignment.topRight,
-                    child: IconButton(
-                      onPressed: () {
-                        setState(() {
-                          Items[widget.index] = Items[widget.index]
-                              .copyWith(
-                                isFavorite: !Items[widget.index].isFavorite,
-                              );
-                        });
-                      },
-                      icon: Icon(
-                        item.isFavorite
-                            ? Icons.favorite
-                            : Icons.favorite_border,
-                        color: Colors.deepOrange,
+                      child: Image.asset(
+                        item.url,
+                        height: Constrains.maxHeight * 0.6,
+                        width: Constrains.maxWidth * 0.6,
                       ),
                     ),
-                  ),
-                ],
-              ),
-              Text(
-                item.name,
-                style: Theme.of(context).textTheme.displayMedium!.copyWith(
-                  color: Colors.black54,
-                ),
-              ),
-              Text(
-                item.price,
-                style: Theme.of(context).textTheme.displaySmall,
-                ),
-              ]
 
+                    Align(
+                      alignment: Alignment.topRight,
+                      child: IconButton(
+                        onPressed: () {
+                          setState(() {
+                            Items[widget.index] = Items[widget.index].copyWith(
+                              isFavorite: !Items[widget.index].isFavorite,
+                            );
+                          });
+                        },
+                        icon: Icon(
+                          item.isFavorite
+                              ? Icons.favorite
+                              : Icons.favorite_border,
+                          color: Colors.deepOrange,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                Text(
+                  item.name,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.displayMedium!.copyWith(color: Colors.black54),
+                ),
+                Text(
+                  item.price,
+                  style: Theme.of(context).textTheme.displaySmall,
+                ),
+              ],
+            ),
           ),
         ),
       ),
