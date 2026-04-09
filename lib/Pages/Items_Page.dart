@@ -61,7 +61,7 @@ class _ItemsPageState extends State<ItemsPage> {
                         });
                   });
                 },
-                child: gridViewItem(index: index),
+                child: gridViewItem(index: index, color: Colors.white,),
 
 
               ),
